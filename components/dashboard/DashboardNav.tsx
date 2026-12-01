@@ -10,7 +10,7 @@ import {
   LifeBuoy,
   Menu,
   Moon,
-  PlusCircle,
+  Plus,
   Settings,
   Sun,
   X,
@@ -21,7 +21,6 @@ import LogoutButton from "./LogoutButton";
 const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/tickets", label: "Tickets", icon: LifeBuoy },
-  { href: "/dashboard/tickets/new", label: "New Ticket", icon: PlusCircle },
   { href: "/dashboard/billing", label: "Billing", icon: CreditCard },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
@@ -46,7 +45,7 @@ function ThemeToggleButton() {
       title={label}
       disabled={!mounted}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/75 transition hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+      className="portal-btn portal-btn-secondary portal-btn-icon"
     >
       {mounted && !isDark ? (
         <Moon className="h-4 w-4" aria-hidden="true" />
@@ -68,45 +67,31 @@ function NavLinks({
 }) {
   return (
     <>
-      <nav className="flex flex-col gap-1">
-        {links
-          .filter(({ href }) => !readOnly || href !== "/dashboard/tickets/new")
-          .map(({ href, label, icon: Icon }) => {
-            const active =
-              pathname === href ||
-              (href === "/dashboard/tickets" &&
-                pathname.startsWith("/dashboard/tickets/") &&
-                pathname !== "/dashboard/tickets/new");
-
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={onNavigate}
-                className={clsx(
-                  "group inline-flex min-h-[42px] items-center gap-3 rounded-lg border px-3 py-2.5 text-sm font-medium transition",
-                  active
-                    ? "border-violet-400/30 bg-violet-500/10 text-white"
-                    : "border-transparent text-white/65 hover:border-white/10 hover:bg-white/[0.04] hover:text-white"
-                )}
-              >
-                <Icon
-                  className={clsx(
-                    "h-4 w-4 shrink-0 transition",
-                    active
-                      ? "text-violet-400"
-                      : "text-white/45 group-hover:text-violet-300"
-                  )}
-                />
-                <span>{label}</span>
-              </Link>
-            );
-          })}
+      <nav aria-label="Client portal" className="flex flex-1 flex-col gap-1">
+        {!readOnly && (
+          <Link href="/dashboard/tickets/new" onClick={onNavigate} aria-current={pathname === "/dashboard/tickets/new" ? "page" : undefined} className="portal-btn portal-btn-primary mb-4 w-full">
+            <Plus className="h-4 w-4" aria-hidden="true" /> New ticket
+          </Link>
+        )}
+        <p className="px-3 pb-2 text-xs font-semibold text-portal-subtle">Workspace</p>
+        {links.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href || (href === "/dashboard/tickets" && pathname.startsWith("/dashboard/tickets/") && pathname !== "/dashboard/tickets/new");
+          return (
+            <Link key={href} href={href} onClick={onNavigate} aria-current={active ? "page" : undefined}
+              className={clsx(
+                "flex min-h-10 items-center gap-3 rounded-md border-l-2 px-3 py-2 text-sm font-medium transition",
+                active ? "border-portal-accent bg-portal-accent-soft text-portal-accent" : "border-transparent text-portal-muted hover:bg-portal-surface-hover hover:text-portal-foreground"
+              )}>
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
       </nav>
 
-      <div className="mt-4 border-t border-white/10 pt-4">
+      <div className="mt-4 border-t border-portal-outline pt-4">
         {readOnly && (
-          <p className="mb-3 rounded-lg border border-violet-400/20 bg-violet-400/5 px-3 py-2 text-xs text-violet-200/80">
+          <p className="mb-3 rounded-md bg-portal-accent-soft px-3 py-2 text-xs font-medium text-portal-accent">
             View-only account
           </p>
         )}
@@ -153,62 +138,30 @@ export default function DashboardNav({ readOnly }: { readOnly: boolean }) {
     };
   }, []);
 
+  const brand = (
+    <div className="flex min-w-0 items-center gap-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-portal-accent-soft text-sm font-bold text-portal-accent">CC</div>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold tracking-tight text-portal-foreground">Cyntax Cloud</p>
+        <p className="text-xs text-portal-subtle">Client portal</p>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      {/* Mobile dropdown nav */}
-      <div className="relative lg:hidden" ref={menuRef}>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10">
-                <span className="text-sm font-semibold text-violet-400">CC</span>
-              </div>
-              <div>
-                <p className="text-sm font-semibold tracking-tight text-white">
-                  Client Portal
-                </p>
-                <p className="text-xs text-white/45">Cyntax Cloud</p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/80 transition hover:border-violet-400/40 hover:text-white"
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-
-          {open ? (
-            <div className="mt-4 border-t border-white/10 pt-4">
-              <NavLinks
-                pathname={pathname}
-                readOnly={readOnly}
-                onNavigate={() => setOpen(false)}
-              />
-            </div>
-          ) : null}
+      <div className="relative border-b border-portal-outline bg-portal-surface lg:hidden" ref={menuRef}>
+        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          {brand}
+          <button type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} onClick={() => setOpen((prev) => !prev)} className="portal-btn portal-btn-secondary portal-btn-icon">
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
+        {open && <div className="border-t border-portal-outline px-4 py-4 sm:px-6"><NavLinks pathname={pathname} readOnly={readOnly} onNavigate={() => setOpen(false)} /></div>}
       </div>
-
-      {/* Desktop sidebar nav: retain the verified fixed-height layout. */}
-      <aside className="hidden rounded-xl border border-white/10 bg-white/[0.02] p-4 lg:flex lg:h-[calc(100dvh-4.5rem)] lg:min-h-[28rem] lg:self-start lg:flex-col">
-        <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10">
-            <span className="text-sm font-semibold text-violet-400">CC</span>
-          </div>
-          <div>
-            <p className="text-sm font-semibold tracking-tight text-white">
-              Client Portal
-            </p>
-            <p className="text-xs text-white/45">Cyntax Cloud</p>
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col [&>nav]:flex-1">
+      <aside className="hidden border-r border-portal-outline bg-portal-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start lg:overflow-y-auto">
+        <div className="border-b border-portal-outline px-4 py-5">{brand}</div>
+        <div className="flex flex-1 flex-col px-3 py-5">
           <NavLinks pathname={pathname} readOnly={readOnly} />
         </div>
       </aside>
