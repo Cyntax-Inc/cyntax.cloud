@@ -2,6 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { db } from "../../../../../lib/firebaseAdmin";
 import { getCurrentUserProfile } from "../../../../../lib/currentUser";
 import { ownsPortalResource } from "../../../../../lib/portalAccess";
+import { readFile } from "node:fs/promises";
 
 function money(v: number) {
   return new Intl.NumberFormat("en-US", {
@@ -24,6 +25,7 @@ function dateLong(v: any) {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -118,49 +120,23 @@ export async function GET(
   // Optional logo support
   // Supports inv.issuerLogoBase64 as a data URL or raw base64 string.
   // If missing, the invoice still renders fine.
-  if (inv.issuerLogoBase64) {
-    try {
-      const rawLogo = String(inv.issuerLogoBase64).trim();
+  // Cyntax invoice logo
+  try {
+    const logoBytes = await readFile(
+      `${process.cwd()}/public/logo/cyntax-logo.png`
+    );
 
-      if (rawLogo.startsWith("data:image/png;base64,")) {
-        const pngBytes = Uint8Array.from(
-          Buffer.from(rawLogo.replace(/^data:image\/png;base64,/, ""), "base64")
-        );
-        const png = await pdf.embedPng(pngBytes);
-        page.drawImage(png, {
-          x: 50,
-          y: 640,
-          width: 110,
-          height: 110,
-        });
-      } else if (rawLogo.startsWith("data:image/jpeg;base64,")) {
-        const jpgBytes = Uint8Array.from(
-          Buffer.from(
-            rawLogo.replace(/^data:image\/jpeg;base64,/, ""),
-            "base64"
-          )
-        );
-        const jpg = await pdf.embedJpg(jpgBytes);
-        page.drawImage(jpg, {
-          x: 50,
-          y: 640,
-          width: 110,
-          height: 110,
-        });
-      } else {
-        // assume raw base64 PNG
-        const pngBytes = Uint8Array.from(Buffer.from(rawLogo, "base64"));
-        const png = await pdf.embedPng(pngBytes);
-        page.drawImage(png, {
-          x: 50,
-          y: 640,
-          width: 110,
-          height: 110,
-        });
-      }
-    } catch {
-      // swallow logo failures so PDF still renders
-    }
+    const logo = await pdf.embedPng(logoBytes);
+    const dimensions = logo.scaleToFit(160, 110);
+
+    page.drawImage(logo, {
+      x: 50,
+      y: 750 - dimensions.height,
+      width: dimensions.width,
+      height: dimensions.height,
+    });
+  } catch (error) {
+    console.error("Unable to load invoice logo:", error);
   }
 
   // =====================
