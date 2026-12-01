@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Pencil, Save, X } from "lucide-react";
+import { Building2, Monitor, Pencil, Save, UserRound, X } from "lucide-react";
+import "./settings.css";
 import { usePortalAccess } from "../../../components/dashboard/PortalAccessProvider";
+import PortalHeader from "../../../components/dashboard/PortalHeader";
 import ThemeSwitcher from "../../../components/dashboard/ThemeSwitcher";
 import PasswordSettings from "../../../components/dashboard/PasswordSettings";
 
@@ -73,11 +75,11 @@ const companyFields: ProfileField[] = [
 
 function ProfileDetails({ fields, form }: { fields: ProfileField[]; form: ProfileForm }) {
   return (
-    <dl className="space-y-3.5">
+    <dl className="portal-settings-details">
       {fields.map(({ key, label }) => (
-        <div key={key} className="grid min-w-0 grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] gap-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
-          <dt className="text-xs leading-5 text-portal-muted">{label}</dt>
-          <dd className="min-w-0 break-words text-sm leading-5 text-portal-foreground">
+        <div key={key} className="portal-settings-detail">
+          <dt className="portal-settings-label">{label}</dt>
+          <dd className="portal-settings-value">
             {form[key]?.trim() || "—"}
           </dd>
         </div>
@@ -98,9 +100,9 @@ function ProfileEditor({
   onUpdate: (key: keyof ProfileForm, value: string) => void;
 }) {
   return (
-    <div className="grid min-w-0 gap-x-4 gap-y-4 sm:grid-cols-2">
+    <div className="portal-settings-editor">
       {fields.map(({ key, label, placeholder, disabled, wide }) => (
-        <div key={key} className={`min-w-0 ${wide ? "sm:col-span-2" : ""}`}>
+        <div key={key} className={wide ? "portal-settings-field-wide" : ""}>
           <label htmlFor={`${prefix}-${key}`} className="mb-1.5 block text-xs font-medium text-portal-muted">
             {label}
           </label>
@@ -111,7 +113,7 @@ function ProfileEditor({
             onChange={(event) => onUpdate(key, event.target.value)}
             disabled={disabled}
             placeholder={placeholder || label}
-            className="h-11 w-full min-w-0 rounded-lg border border-portal-outline bg-portal-surface-raised px-3 text-sm text-portal-foreground outline-none transition placeholder:text-portal-subtle focus-visible:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="portal-field"
           />
         </div>
       ))}
@@ -229,12 +231,8 @@ export default function ProfileSettingsPage() {
   }
 
   return (
-    <div className="min-w-0 max-w-5xl space-y-8 pb-10">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-portal-accent">Account</p>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-portal-foreground">Settings</h1>
-        <p className="mt-1.5 text-sm text-portal-muted">Manage your account and preferences.</p>
-      </header>
+    <div className="portal-settings min-w-0 space-y-5 pb-6">
+      <PortalHeader eyebrow="Workspace / Account" title="Settings" description="Manage your account and preferences." />
 
       {readOnly && (
         <p role="status" className="rounded-md bg-portal-accent-soft px-4 py-3 text-sm text-portal-foreground">
@@ -248,13 +246,15 @@ export default function ProfileSettingsPage() {
         <div role="status" className="py-8 text-sm text-portal-muted">Loading settings...</div>
       ) : (
         <>
-          {/* DOM order is intentional: Personal, Company, Security, Appearance on all screens. */}
-          <div className="grid min-w-0 gap-x-12 gap-y-10 lg:grid-cols-2">
-            <section aria-labelledby="personal-title" className="min-w-0">
-              <div className="mb-5 flex items-start justify-between gap-3">
-                <div>
-                  <h2 id="personal-title" className="text-base font-semibold text-portal-foreground">Personal information</h2>
-                  <p className="mt-1 text-xs leading-5 text-portal-muted">Your profile and contact details.</p>
+          <div className="portal-settings-grid">
+            <section aria-labelledby="personal-title" className="portal-panel portal-settings-card portal-settings-personal">
+              <div className="portal-settings-heading">
+                <div className="portal-settings-heading-main">
+                  <span className="portal-settings-icon" aria-hidden="true"><UserRound /></span>
+                  <div className="portal-settings-heading-copy">
+                    <h2 id="personal-title" className="text-base font-semibold text-portal-foreground">Personal information</h2>
+                    <p className="mt-1 text-xs leading-5 text-portal-muted">Your profile and contact details.</p>
+                  </div>
                 </div>
                 {!readOnly && (
                   <button
@@ -264,7 +264,7 @@ export default function ProfileSettingsPage() {
                       if (editingUser) cancelUserEdit();
                       else { setEditingUser(true); setMessage(""); setError(""); }
                     }}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-portal-outline px-3 text-xs font-medium text-portal-foreground transition hover:bg-portal-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:opacity-50"
+                    className="portal-btn portal-btn-secondary shrink-0"
                   >
                     {editingUser ? <X className="h-3.5 w-3.5" aria-hidden="true" /> : <Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
                     {editingUser ? "Cancel" : "Edit"}
@@ -272,17 +272,22 @@ export default function ProfileSettingsPage() {
                 )}
               </div>
               {editingUser ? (
-                <ProfileEditor prefix="personal" fields={personalFields} form={form} onUpdate={updateField} />
+                <div className="portal-settings-edit-body">
+                  <ProfileEditor prefix="personal" fields={personalFields} form={form} onUpdate={updateField} />
+                </div>
               ) : (
                 <ProfileDetails fields={personalFields} form={form} />
               )}
             </section>
 
-            <section aria-labelledby="company-title" className="min-w-0">
-              <div className="mb-5 flex items-start justify-between gap-3">
-                <div>
-                  <h2 id="company-title" className="text-base font-semibold text-portal-foreground">Company information</h2>
-                  <p className="mt-1 text-xs leading-5 text-portal-muted">Business and billing contact details.</p>
+            <section aria-labelledby="company-title" className="portal-panel portal-settings-card portal-settings-company">
+              <div className="portal-settings-heading">
+                <div className="portal-settings-heading-main">
+                  <span className="portal-settings-icon" aria-hidden="true"><Building2 /></span>
+                  <div className="portal-settings-heading-copy">
+                    <h2 id="company-title" className="text-base font-semibold text-portal-foreground">Company information</h2>
+                    <p className="mt-1 text-xs leading-5 text-portal-muted">Business and billing contact details.</p>
+                  </div>
                 </div>
                 {!readOnly && (
                   <button
@@ -292,7 +297,7 @@ export default function ProfileSettingsPage() {
                       if (editingCompany) cancelCompanyEdit();
                       else { setEditingCompany(true); setMessage(""); setError(""); }
                     }}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-portal-outline px-3 text-xs font-medium text-portal-foreground transition hover:bg-portal-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:opacity-50"
+                    className="portal-btn portal-btn-secondary shrink-0"
                   >
                     {editingCompany ? <X className="h-3.5 w-3.5" aria-hidden="true" /> : <Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
                     {editingCompany ? "Cancel" : "Edit"}
@@ -300,7 +305,9 @@ export default function ProfileSettingsPage() {
                 )}
               </div>
               {editingCompany ? (
-                <ProfileEditor prefix="company" fields={companyFields} form={form} onUpdate={updateField} />
+                <div className="portal-settings-edit-body">
+                  <ProfileEditor prefix="company" fields={companyFields} form={form} onUpdate={updateField} />
+                </div>
               ) : (
                 <ProfileDetails fields={companyFields} form={form} />
               )}
@@ -308,15 +315,24 @@ export default function ProfileSettingsPage() {
 
             <PasswordSettings />
 
-            <section aria-labelledby="appearance-title" className="min-w-0">
-              <h2 id="appearance-title" className="text-base font-semibold text-portal-foreground">Appearance</h2>
-              <p className="mb-4 mt-1 text-xs leading-5 text-portal-muted">Choose Light, Dark, or follow your device.</p>
-              <ThemeSwitcher />
+            <section aria-labelledby="appearance-title" className="portal-panel portal-settings-card portal-settings-appearance">
+              <div className="portal-settings-heading">
+                <div className="portal-settings-heading-main">
+                  <span className="portal-settings-icon" aria-hidden="true"><Monitor /></span>
+                  <div className="portal-settings-heading-copy">
+                    <h2 id="appearance-title" className="text-base font-semibold text-portal-foreground">Appearance</h2>
+                    <p className="mt-1 text-xs leading-5 text-portal-muted">Choose Light, Dark, or follow your device.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="portal-settings-controls">
+                <ThemeSwitcher />
+              </div>
             </section>
           </div>
 
           {!readOnly && (editingUser || editingCompany) && (
-            <div className="flex flex-col gap-3 border-t border-portal-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="portal-panel sticky bottom-3 z-10 flex flex-col gap-3 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium text-portal-foreground">{hasChanges ? "Unsaved changes" : "Editing account details"}</p>
                 <p className="mt-0.5 text-xs text-portal-muted">Save your updates when you're finished editing.</p>
@@ -325,7 +341,7 @@ export default function ProfileSettingsPage() {
                 type="button"
                 onClick={saveAll}
                 disabled={saving || !hasChanges}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-medium text-white transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="portal-btn portal-btn-primary"
               >
                 <Save className="h-4 w-4" aria-hidden="true" />
                 {saving ? "Saving..." : "Save changes"}

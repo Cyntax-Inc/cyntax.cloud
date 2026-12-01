@@ -36,7 +36,7 @@ export default function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={loading}
-      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/75 transition hover:border-violet-400/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+      className="portal-btn portal-btn-secondary w-full"
     >
       <LogOut className="h-4 w-4" />
       {loading ? "Logging out..." : "Logout"}

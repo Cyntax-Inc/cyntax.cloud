@@ -23,7 +23,7 @@ export default function ThemeSwitcher() {
   }
 
   return (
-    <div role="group" aria-label="Color appearance" className="grid max-w-sm grid-cols-3 gap-2">
+    <div role="group" aria-label="Color appearance" className="flex max-w-sm flex-wrap gap-2">
       {options.map(({ value, label, Icon }) => {
         const selected = theme === value;
         return (
@@ -32,11 +32,7 @@ export default function ThemeSwitcher() {
             type="button"
             aria-pressed={selected}
             onClick={() => setTheme(value)}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
-              selected
-                ? "border-violet-600 bg-violet-600 text-white"
-                : "border-portal-outline bg-portal-surface text-portal-muted hover:bg-portal-surface-hover hover:text-portal-foreground"
-            }`}
+            className="portal-btn portal-btn-secondary flex-1"
           >
             <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
             {label}

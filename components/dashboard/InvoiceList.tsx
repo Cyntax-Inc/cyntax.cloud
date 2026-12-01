@@ -16,7 +16,7 @@ const statusStyles: Record<Invoice["status"], string> = {
   paid: "border-emerald-400/20 bg-emerald-500/10 text-emerald-300",
   open: "border-violet-400/20 bg-violet-500/10 text-violet-300",
   past_due: "border-rose-400/20 bg-rose-500/10 text-rose-300",
-  void: "border-white/10 bg-white/[0.06] text-white/60",
+  void: "border-portal-outline bg-portal-surface-raised text-portal-muted",
   expired: "border-amber-400/20 bg-amber-500/10 text-amber-300",
 };
 
@@ -37,86 +37,45 @@ export default function InvoiceList({
   payingId?: string | null;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-      <div className="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-            Billing
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
-            Invoices and payments
-          </h1>
-        </div>
-
-        <p className="text-sm text-white/45">
-          Secure checkout for open balances and active service invoices.
-        </p>
+    <section aria-label="Invoices" className="portal-panel portal-list overflow-hidden">
+      <div className="flex items-center justify-between gap-3 border-b border-portal-outline p-4">
+        <h2 className="text-base font-semibold">Invoice history</h2>
+        <span className="text-xs tabular-nums text-portal-subtle">{invoices.length} {invoices.length === 1 ? "invoice" : "invoices"}</span>
       </div>
-
-      <div className="mt-6 space-y-4">
-        {invoices.length === 0 ? (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-8 text-sm text-white/50">
-            No invoices available.
+      {invoices.length === 0 ? (
+        <div className="px-5 py-12 text-center text-sm text-portal-muted">No invoices available.</div>
+      ) : (
+        <>
+          <div aria-hidden="true" className="portal-invoice-row portal-columns border-b border-portal-outline"><span>Invoice</span><span>Status</span><span className="text-right">Amount</span><span className="text-right">Actions</span></div>
+          <div className="divide-y divide-portal-outline">
+            {invoices.map((invoice) => (
+              <div key={invoice.id} className="portal-invoice-row">
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-medium text-portal-foreground">{invoice.description}</p>
+                  <p className="mt-1 break-words text-xs leading-5 text-portal-subtle">{invoice.invoiceNumber ? `${invoice.invoiceNumber} · ` : ""}Due: {invoice.dueDate}</p>
+                </div>
+                <div><span className={`portal-badge capitalize ${statusStyles[invoice.status]}`}>{invoice.status.replaceAll("_", " ")}</span></div>
+                <div className="min-w-0 text-right">
+                  <p className="break-words text-sm font-semibold text-portal-foreground tabular-nums">{formatMoney(invoice.amount, invoice.currency)}</p>
+                  <p className="mt-0.5 text-xs text-portal-subtle">{invoice.currency.toUpperCase()}</p>
+                </div>
+                <div className="portal-invoice-actions flex flex-wrap items-center justify-end gap-2">
+                  <a href={`/api/invoices/${invoice.id}/pdf`} target="_blank" rel="noopener noreferrer" className="portal-btn portal-btn-secondary" aria-label={`Download invoice PDF${invoice.invoiceNumber ? ` ${invoice.invoiceNumber}` : ""}`}>
+                    <Download className="h-4 w-4" aria-hidden="true" /> PDF
+                  </a>
+                  {onPay && invoice.status !== "paid" && invoice.status !== "void" ? (
+                    <button type="button" disabled={Boolean(payingId)} onClick={() => onPay?.(invoice.id)} className="portal-btn portal-btn-primary">
+                      <CreditCard className="h-4 w-4" aria-hidden="true" />{payingId === invoice.id ? "Redirecting..." : "Pay now"}
+                    </button>
+                  ) : (
+                    <span className="px-2 text-xs font-medium text-portal-muted">{invoice.status === "paid" ? "Paid" : invoice.status === "void" ? "Void" : "View only"}</span>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
-        ) : (
-          invoices.map((invoice) => (
-            <div
-              key={invoice.id}
-              className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:flex-row md:items-center md:justify-between"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-base font-medium text-white">{invoice.description}</p>
-                  <span
-                    className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium capitalize ${statusStyles[invoice.status]}`}
-                  >
-                    {invoice.status.replaceAll("_", " ")}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-white/50">
-                  {invoice.invoiceNumber ? `${invoice.invoiceNumber} - ` : ""}
-                  Due: {invoice.dueDate}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href={`/api/invoices/${invoice.id}/pdf`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 text-sm font-medium text-white/75 transition hover:border-violet-400/40 hover:text-white"
-                >
-                  PDF
-                  <Download className="h-4 w-4" />
-                </a>
-
-                <div className="text-right">
-                  <p className="text-lg font-semibold text-white">
-                    {formatMoney(invoice.amount, invoice.currency)}
-                  </p>
-                  <p className="text-xs text-white/45">{invoice.currency.toUpperCase()}</p>
-                </div>
-
-                {onPay && invoice.status !== "paid" && invoice.status !== "void" ? (
-                  <button
-                    type="button"
-                    disabled={Boolean(payingId)}
-                    onClick={() => onPay?.(invoice.id)}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 text-sm font-medium text-white transition hover:bg-violet-500"
-                  >
-                    {payingId === invoice.id ? "Redirecting..." : "Pay Now"}
-                    <CreditCard className="h-4 w-4" />
-                  </button>
-                ) : (
-                  <span className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-5 text-sm font-medium text-white/60">
-                    {invoice.status === "paid" ? "Paid" : invoice.status === "void" ? "Void" : "View only"}
-                  </span>
-                )}
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+        </>
+      )}
+    </section>
   );
 }

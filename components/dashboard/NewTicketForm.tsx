@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
+import Link from "next/link";
+import PortalHeader from "./PortalHeader";
+import { ArrowLeft, Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const categories = [
@@ -74,43 +76,35 @@ export default function NewTicketForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-          New Ticket
-        </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-          Submit a support request
-        </h1>
-        <p className="mt-3 text-sm leading-7 text-white/60">
-          Provide a clear summary and relevant details so our team can review and respond
-          efficiently.
-        </p>
-      </div>
-
-      <form onSubmit={submit} className="mt-8 grid gap-5">
+    <div className="space-y-5">
+      <PortalHeader eyebrow="Workspace / Support" title="Submit a support request" description="Provide a clear summary and relevant details so our team can review and respond efficiently."
+        actions={<Link href="/dashboard/tickets" className="portal-btn portal-btn-secondary"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All tickets</Link>}
+      />
+      <form onSubmit={submit} className="portal-panel grid max-w-4xl gap-5 p-4 sm:p-6">
         <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm font-medium text-white/80">Subject</label>
+            <label htmlFor="ticket-subject" className="mb-1.5 block text-sm font-medium text-portal-foreground">Subject</label>
             <input
+              id="ticket-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               required
               maxLength={160}
               placeholder="Example: VPS deployment issue"
-              className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-violet-400/50"
+              className="portal-field"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-white/80">Category</label>
+            <label htmlFor="ticket-category" className="mb-1.5 block text-sm font-medium text-portal-foreground">Category</label>
             <select
+              id="ticket-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white outline-none transition focus:border-violet-400/50"
+              className="portal-field"
             >
               {categories.map((item) => (
-                <option key={item} value={item} className="bg-black text-white">
+                <option key={item} value={item} >
                   {item}
                 </option>
               ))}
@@ -119,14 +113,15 @@ export default function NewTicketForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-white/80">Priority</label>
+          <label htmlFor="ticket-priority" className="mb-1.5 block text-sm font-medium text-portal-foreground">Priority</label>
           <select
+            id="ticket-priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
-            className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white outline-none transition focus:border-violet-400/50"
+            className="portal-field"
           >
             {["Low", "Normal", "High", "Urgent"].map((item) => (
-              <option key={item} value={item} className="bg-black text-white">
+              <option key={item} value={item} >
                 {item}
               </option>
             ))}
@@ -134,38 +129,39 @@ export default function NewTicketForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium text-white/80">
+          <label htmlFor="ticket-description" className="mb-1.5 block text-sm font-medium text-portal-foreground">
             Description
           </label>
           <textarea
+            id="ticket-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             required
             rows={8}
             maxLength={10000}
             placeholder="Describe the issue, timeline, affected systems, and any relevant details."
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-violet-400/50"
+            className="portal-field resize-y"
           />
         </div>
 
         {error ? (
-          <div className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+          <div className="rounded-md border border-rose-400/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
             {error}
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+        <div className="flex flex-col-reverse gap-3 border-t border-portal-outline pt-4 sm:flex-row sm:items-center sm:justify-end">
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="portal-btn portal-btn-primary"
           >
-            {loading ? "Submitting..." : "Submit Ticket"}
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4" aria-hidden="true" />
+            {loading ? "Submitting..." : "Submit ticket"}
           </button>
 
           {submitted ? (
-            <p className="text-sm text-violet-300">
+            <p className="text-sm text-portal-accent">
               Your ticket has been submitted successfully.
             </p>
           ) : null}
