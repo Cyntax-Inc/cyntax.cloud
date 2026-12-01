@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import PortalHeader from "../../../components/dashboard/PortalHeader";
 import InvoiceList from "../../../components/dashboard/InvoiceList";
 import { usePortalAccess } from "../../../components/dashboard/PortalAccessProvider";
 
@@ -60,9 +61,10 @@ export default function BillingPage() {
 
   return (
     <div className="space-y-5">
-      {readOnly && <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-5 py-3 text-sm text-violet-200">View-only access. Your invoices are available to review or download.</div>}
-      {error && <div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-500/10 p-4 text-sm text-rose-200">{error} <button type="button" className="ml-3 underline" onClick={() => void loadInvoices()}>Retry</button></div>}
-      {loading ? <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-sm text-white/50">Loading invoices...</div> : <InvoiceList invoices={invoices} onPay={readOnly ? undefined : handlePay} payingId={payingId} />}
+      <PortalHeader eyebrow="Workspace / Billing" title="Invoices and payments" description="Secure checkout for open balances and active service invoices." />
+      {readOnly && <div className="rounded-md bg-portal-accent-soft px-4 py-3 text-sm text-portal-foreground">View-only access. Your invoices are available to review or download.</div>}
+      {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rose-400/20 bg-rose-500/10 p-4 text-sm text-rose-200"><span>{error}</span> <button type="button" className="portal-btn portal-btn-secondary" onClick={() => void loadInvoices()}>Retry</button></div>}
+      {loading ? <div className="portal-panel p-6 text-sm text-portal-muted">Loading invoices...</div> : <InvoiceList invoices={invoices} onPay={readOnly ? undefined : handlePay} payingId={payingId} />}
     </div>
   );
 }

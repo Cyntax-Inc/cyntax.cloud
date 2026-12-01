@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pencil, Save, X } from "lucide-react";
 import { usePortalAccess } from "../../../components/dashboard/PortalAccessProvider";
+import PortalHeader from "../../../components/dashboard/PortalHeader";
 import ThemeSwitcher from "../../../components/dashboard/ThemeSwitcher";
 import PasswordSettings from "../../../components/dashboard/PasswordSettings";
 
@@ -111,7 +112,7 @@ function ProfileEditor({
             onChange={(event) => onUpdate(key, event.target.value)}
             disabled={disabled}
             placeholder={placeholder || label}
-            className="h-11 w-full min-w-0 rounded-lg border border-portal-outline bg-portal-surface-raised px-3 text-sm text-portal-foreground outline-none transition placeholder:text-portal-subtle focus-visible:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="portal-field"
           />
         </div>
       ))}
@@ -229,12 +230,8 @@ export default function ProfileSettingsPage() {
   }
 
   return (
-    <div className="min-w-0 max-w-5xl space-y-8 pb-10">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-portal-accent">Account</p>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-portal-foreground">Settings</h1>
-        <p className="mt-1.5 text-sm text-portal-muted">Manage your account and preferences.</p>
-      </header>
+    <div className="min-w-0 space-y-5 pb-6">
+      <PortalHeader eyebrow="Workspace / Account" title="Settings" description="Manage your account and preferences." />
 
       {readOnly && (
         <p role="status" className="rounded-md bg-portal-accent-soft px-4 py-3 text-sm text-portal-foreground">
@@ -249,8 +246,8 @@ export default function ProfileSettingsPage() {
       ) : (
         <>
           {/* DOM order is intentional: Personal, Company, Security, Appearance on all screens. */}
-          <div className="grid min-w-0 gap-x-12 gap-y-10 lg:grid-cols-2">
-            <section aria-labelledby="personal-title" className="min-w-0">
+          <div className="grid min-w-0 items-start gap-4 xl:grid-cols-2">
+            <section aria-labelledby="personal-title" className="portal-panel p-4 sm:p-5">
               <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
                   <h2 id="personal-title" className="text-base font-semibold text-portal-foreground">Personal information</h2>
@@ -264,7 +261,7 @@ export default function ProfileSettingsPage() {
                       if (editingUser) cancelUserEdit();
                       else { setEditingUser(true); setMessage(""); setError(""); }
                     }}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-portal-outline px-3 text-xs font-medium text-portal-foreground transition hover:bg-portal-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:opacity-50"
+                    className="portal-btn portal-btn-secondary shrink-0"
                   >
                     {editingUser ? <X className="h-3.5 w-3.5" aria-hidden="true" /> : <Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
                     {editingUser ? "Cancel" : "Edit"}
@@ -278,7 +275,7 @@ export default function ProfileSettingsPage() {
               )}
             </section>
 
-            <section aria-labelledby="company-title" className="min-w-0">
+            <section aria-labelledby="company-title" className="portal-panel p-4 sm:p-5">
               <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
                   <h2 id="company-title" className="text-base font-semibold text-portal-foreground">Company information</h2>
@@ -292,7 +289,7 @@ export default function ProfileSettingsPage() {
                       if (editingCompany) cancelCompanyEdit();
                       else { setEditingCompany(true); setMessage(""); setError(""); }
                     }}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-portal-outline px-3 text-xs font-medium text-portal-foreground transition hover:bg-portal-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:opacity-50"
+                    className="portal-btn portal-btn-secondary shrink-0"
                   >
                     {editingCompany ? <X className="h-3.5 w-3.5" aria-hidden="true" /> : <Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
                     {editingCompany ? "Cancel" : "Edit"}
@@ -308,7 +305,7 @@ export default function ProfileSettingsPage() {
 
             <PasswordSettings />
 
-            <section aria-labelledby="appearance-title" className="min-w-0">
+            <section aria-labelledby="appearance-title" className="portal-panel p-4 sm:p-5">
               <h2 id="appearance-title" className="text-base font-semibold text-portal-foreground">Appearance</h2>
               <p className="mb-4 mt-1 text-xs leading-5 text-portal-muted">Choose Light, Dark, or follow your device.</p>
               <ThemeSwitcher />
@@ -316,7 +313,7 @@ export default function ProfileSettingsPage() {
           </div>
 
           {!readOnly && (editingUser || editingCompany) && (
-            <div className="flex flex-col gap-3 border-t border-portal-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="portal-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium text-portal-foreground">{hasChanges ? "Unsaved changes" : "Editing account details"}</p>
                 <p className="mt-0.5 text-xs text-portal-muted">Save your updates when you're finished editing.</p>
@@ -325,7 +322,7 @@ export default function ProfileSettingsPage() {
                 type="button"
                 onClick={saveAll}
                 disabled={saving || !hasChanges}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-medium text-white transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="portal-btn portal-btn-primary"
               >
                 <Save className="h-4 w-4" aria-hidden="true" />
                 {saving ? "Saving..." : "Save changes"}

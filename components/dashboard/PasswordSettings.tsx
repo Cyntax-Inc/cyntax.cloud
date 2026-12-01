@@ -144,8 +144,8 @@ export default function PasswordSettings() {
   }
 
   return (
-    <section aria-labelledby="security-title" className="min-w-0">
-      <div className="flex items-start justify-between gap-4">
+    <section aria-labelledby="security-title" className="portal-panel p-4 sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="security-title" className="text-base font-semibold text-portal-foreground">
             Password &amp; security
@@ -157,7 +157,7 @@ export default function PasswordSettings() {
         <button
           type="button"
           onClick={openDialog}
-          className="shrink-0 rounded-md border border-portal-outline px-3 py-2 text-xs font-medium text-portal-foreground transition hover:bg-portal-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+          className="portal-btn portal-btn-secondary shrink-0"
         >
           Change password
         </button>
@@ -187,7 +187,7 @@ export default function PasswordSettings() {
             onClick={closeDialog}
             disabled={busy}
             aria-label="Close password dialog"
-            className="rounded-md p-2 text-portal-muted transition hover:bg-portal-surface-hover hover:text-portal-foreground focus-visible:outline-2 focus-visible:outline-violet-500 disabled:opacity-50"
+            className="portal-btn portal-btn-ghost portal-btn-icon"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -207,7 +207,7 @@ export default function PasswordSettings() {
               disabled={busy}
               value={currentPassword}
               onChange={(event) => setCurrentPassword(event.target.value)}
-              className="h-10 w-full rounded-lg border border-portal-outline bg-portal-surface px-3 text-sm text-portal-foreground outline-none focus-visible:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/20"
+              className="portal-field"
             />
           </div>
           <div>
@@ -224,7 +224,7 @@ export default function PasswordSettings() {
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
               aria-describedby="password-strength password-requirements"
-              className="h-10 w-full rounded-lg border border-portal-outline bg-portal-surface px-3 text-sm text-portal-foreground outline-none focus-visible:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/20"
+              className="portal-field"
             />
             <div id="password-strength" className="mt-2" aria-live="polite" aria-atomic="true">
               <div className="flex items-center justify-between gap-2 text-xs">
@@ -273,7 +273,7 @@ export default function PasswordSettings() {
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
               aria-describedby={confirmPassword ? "password-match" : undefined}
-              className="h-10 w-full rounded-lg border border-portal-outline bg-portal-surface px-3 text-sm text-portal-foreground outline-none focus-visible:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/20"
+              className="portal-field"
             />
             {confirmPassword && (
               <p
@@ -302,11 +302,11 @@ export default function PasswordSettings() {
           <p className="text-xs leading-5 text-portal-muted">
             After updating your password, you'll sign in again.
           </p>
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-portal-outline pt-4">
             <button
               type="submit"
               disabled={!canSubmit}
-              className="min-h-10 rounded-lg bg-violet-600 px-4 text-sm font-medium text-white transition hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="portal-btn portal-btn-primary"
             >
               {busy ? "Updating..." : "Update password"}
             </button>
@@ -314,7 +314,7 @@ export default function PasswordSettings() {
               type="button"
               disabled={busy}
               onClick={closeDialog}
-              className="min-h-10 rounded-lg border border-portal-outline px-4 text-sm text-portal-foreground hover:bg-portal-surface-hover disabled:opacity-50"
+              className="portal-btn portal-btn-secondary"
             >
               Cancel
             </button>

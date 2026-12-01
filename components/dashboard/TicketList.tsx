@@ -16,7 +16,7 @@ const priorityStyles: Record<string, string> = {
 };
 
 const closedPriorityStyle =
-  "border-white/10 bg-white/[0.025] text-white/35";
+  "border-portal-outline bg-portal-surface-raised text-portal-subtle";
 
 export default function TicketList({
   tickets,
@@ -26,19 +26,19 @@ export default function TicketList({
   readOnly: boolean;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
+    <div className="portal-panel portal-list overflow-hidden">
       {tickets.length === 0 ? (
         <div className="px-6 py-14 text-center">
-          <p className="text-lg font-semibold text-white">
+          <p className="text-base font-semibold text-portal-foreground">
             No requests in this view
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/50">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-portal-muted">
             Tickets will appear here as you create them and our team works through them.
           </p>
           {!readOnly && (
             <Link
               href="/dashboard/tickets/new"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-violet-300"
+              className="portal-btn portal-btn-secondary mt-4"
             >
               <TicketPlus className="h-4 w-4" />
               Create support ticket
@@ -46,7 +46,9 @@ export default function TicketList({
           )}
         </div>
       ) : (
-        <div className="divide-y divide-white/10">
+        <>
+          <div aria-hidden="true" className="portal-ticket-row portal-columns border-b border-portal-outline"><span>Request</span><span>Priority</span><span>Status</span><span /></div>
+          <div className="divide-y divide-portal-outline">
           {tickets.map((ticket) => {
             const priority = (ticket.priority || "Normal").trim();
             const priorityKey = priority.toLowerCase();
@@ -60,20 +62,20 @@ export default function TicketList({
               <Link
                 href={`/dashboard/tickets/${encodeURIComponent(ticket.id)}`}
                 key={ticket.id}
-                className="group flex flex-col gap-3 px-5 py-5 transition hover:bg-white/[0.045] sm:flex-row sm:items-center sm:justify-between sm:px-7"
+                className="portal-ticket-row portal-row"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white group-hover:text-violet-200">
+                  <p className="break-words text-sm font-medium text-portal-foreground">
                     {ticket.subject}
                   </p>
-                  <p className="mt-2 text-xs text-white/40">
+                  <p className="mt-1 text-xs leading-5 text-portal-subtle">
                     {ticket.category || "General support"} · Created {formatTicketDate(ticket.createdAt)} · Updated {formatTicketDate(ticket.updatedAt || ticket.createdAt)}
                   </p>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${priorityClass}`}
+                    className={`portal-badge ${priorityClass}`}
                   >
                     {priorityKey === "urgent" && !isClosed ? (
                       <AlertTriangle
@@ -88,19 +90,20 @@ export default function TicketList({
                     )}
                     {priority} priority
                   </span>
-
+                </div>
+                <div>
                   <span
-                    className={`rounded-full border px-3 py-1 text-xs ${ticketStatusStyle[ticket.status] || ticketStatusStyle.open}`}
+                    className={`portal-badge ${ticketStatusStyle[ticket.status] || ticketStatusStyle.open}`}
                   >
                     {ticketStatusLabel[ticket.status] || ticket.status}
                   </span>
-
-                  <ArrowUpRight className="hidden h-4 w-4 text-white/35 sm:block" />
                 </div>
+                <ArrowUpRight className="portal-row-arrow h-4 w-4 text-portal-subtle" aria-hidden="true" />
               </Link>
             );
           })}
-        </div>
+          </div>
+        </>
       )}
     </div>
   );
