@@ -1,16 +1,10 @@
+
 # ------------ 1) Install dependencies ------------
 FROM node:22.23.4-alpine AS deps
 WORKDIR /app
 
-COPY package.json package-lock.json* pnpm-lock.yaml* yarn.lock* ./
-
-RUN \
-  if [ -f package-lock.json ]; then npm ci; \
-  elif [ -f pnpm-lock.yaml ]; then npm install -g pnpm && pnpm install --frozen-lockfile; \
-  elif [ -f yarn.lock ]; then yarn install -g yarn && yarn install --frozen-lockfile; \
-  else npm install; \
-  fi
-
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # ------------ 2) Build application ------------
 FROM node:22.23.4-alpine AS builder
@@ -21,8 +15,6 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Public Firebase configuration required by Next.js
-# during compilation and prerendering.
 ARG NEXT_PUBLIC_FIREBASE_API_KEY
 ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
 ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID
@@ -31,6 +23,7 @@ ARG NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
 ARG NEXT_PUBLIC_FIREBASE_APP_ID
 ARG NEXT_PUBLIC_URL=https://cyntax.cloud
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+
 ENV NEXT_PUBLIC_FIREBASE_API_KEY=${NEXT_PUBLIC_FIREBASE_API_KEY}
 ENV NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=${NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN}
 ENV NEXT_PUBLIC_FIREBASE_PROJECT_ID=${NEXT_PUBLIC_FIREBASE_PROJECT_ID}
@@ -41,6 +34,7 @@ ENV NEXT_PUBLIC_URL=${NEXT_PUBLIC_URL}
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
 
 RUN npm run build
+
 # ------------ 3) Runtime image ------------
 FROM node:22.23.4-alpine AS runner
 WORKDIR /app
@@ -50,15 +44,14 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3035
 ENV HOSTNAME=0.0.0.0
 
-# Preserve existing Next.js runtime architecture.
 COPY package.json ./
 COPY next.config.* ./
 COPY --from=deps /app/node_modules ./node_modules
-COPY --from=builder /app/.next ./.next
+COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder /app/public ./public
 
 EXPOSE 3035
 
-# Server credentials are supplied by the hosting platform
-# at runtime, never stored in the Docker image.
+USER node
+
 CMD ["npm", "start"]
