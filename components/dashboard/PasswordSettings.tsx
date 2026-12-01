@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Circle, X } from "lucide-react";
+import { Check, Circle, KeyRound, LockKeyhole, X } from "lucide-react";
 import {
   EmailAuthProvider,
   reauthenticateWithCredential,
@@ -144,21 +144,27 @@ export default function PasswordSettings() {
   }
 
   return (
-    <section aria-labelledby="security-title" className="portal-panel p-4 sm:p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 id="security-title" className="text-base font-semibold text-portal-foreground">
-            Password &amp; security
-          </h2>
-          <p className="mt-1 text-xs leading-5 text-portal-muted">
-            Update your sign-in password.
-          </p>
+    <section aria-labelledby="security-title" className="portal-panel portal-settings-card portal-settings-security">
+      <div className="portal-settings-heading">
+        <div className="portal-settings-heading-main">
+          <span className="portal-settings-icon" aria-hidden="true"><LockKeyhole /></span>
+          <div className="portal-settings-heading-copy">
+            <h2 id="security-title" className="text-base font-semibold text-portal-foreground">
+              Password &amp; security
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-portal-muted">
+              Update your sign-in password.
+            </p>
+          </div>
         </div>
+      </div>
+      <div className="portal-settings-controls">
         <button
           type="button"
           onClick={openDialog}
-          className="portal-btn portal-btn-secondary shrink-0"
+          className="portal-btn portal-btn-secondary portal-settings-password-action"
         >
+          <KeyRound className="h-4 w-4" aria-hidden="true" />
           Change password
         </button>
       </div>
