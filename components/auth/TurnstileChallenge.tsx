@@ -54,7 +54,8 @@ export default function TurnstileChallenge({
       sitekey: siteKey,
       action: "login",
       theme: "dark",
-      size: window.innerWidth < 400 ? "compact" : "flexible",
+      // Turnstile flexible mode requires at least 300 CSS pixels.
+      size: containerRef.current.clientWidth >= 300 ? "flexible" : "compact",
       "response-field": false,
       callback: (token) => {
         setVerificationError(false);
@@ -99,7 +100,11 @@ export default function TurnstileChallenge({
           tokenCallbackRef.current(null);
         }}
       />
-      <div ref={containerRef} aria-label="Security verification" />
+      <div
+        ref={containerRef}
+        className="w-full min-w-0"
+        aria-label="Security verification"
+      />
       {verificationError ? (
         <p className="text-sm text-rose-300">
           Security verification could not load. Refresh the page to try again.
