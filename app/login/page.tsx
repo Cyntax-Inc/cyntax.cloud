@@ -90,8 +90,8 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen bg-black text-white">
-      <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 py-16 lg:px-8">
-        <div className="grid w-full gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto flex min-h-screen max-w-7xl items-center px-3 py-16 sm:px-6 lg:px-8">
+        <div className="grid w-full min-w-0 gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="flex flex-col justify-center">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
               Cyntax Cloud
@@ -117,7 +117,7 @@ export default function LoginPage() {
               </div>
             </div>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur md:p-8">
+          <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur sm:p-6 md:p-8">
             <div className="flex items-center gap-3 border-b border-white/10 pb-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10">
                 <span className="text-sm font-semibold text-violet-400">CC</span>
