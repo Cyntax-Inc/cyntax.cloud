@@ -1,31 +1,51 @@
+
 # Cyntax Cloud
+
+[![Build & Push](https://github.com/Cyntax-Inc/cyntax.cloud/actions/workflows/prod.yml/badge.svg?branch=main)](https://github.com/Cyntax-Inc/cyntax.cloud/actions/workflows/prod.yml)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
 The official website and client portal for **Cyntax Inc.**
 
-Cyntax Cloud provides a centralized platform for clients to manage support requests, communicate with our team, and access account and billing information.
+Cyntax Cloud provides a centralized platform for client
+support, communication, billing and account management.
+
+**[cyntax.cloud](https://cyntax.cloud)**
 
 ## Features
 
-- **Client Dashboard** — Overview of active support tickets and account activity.
-- **Support Tickets** — Create, track, and manage support requests.
-- **Conversations** — Communicate directly with the support team through ticket messaging.
-- **Ticket Tracking** — Monitor ticket priority, status, and updates.
-- **Billing** — Review invoices, payment status, and available payment options.
-- **Account Management** — Access and manage personal and company information.
-- **Responsive Interface** — Designed for desktop, tablet, and mobile devices.
+- Client dashboard
+- Support ticket management
+- Client and support team conversations
+- Ticket status and priority tracking
+- Billing and payment management
+- Account management
+- Responsive desktop and mobile interface
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| TypeScript | Application development |
+| Firebase | Authentication and data storage |
+| Stripe | Payment processing |
+| Postmark | Transactional email |
+| Cloudflare | Network security and Turnstile |
+| Docker | Containerized deployment |
+| GitHub Actions | CI/CD |
 
 ## Getting Started
 
 ### Requirements
 
-- Node.js 22+
+- Node.js 22
 - npm
 - Git
-- Project environment configuration
+- Authorized project configuration
 
 ### Installation
-
-Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/Cyntax-Inc/cyntax.cloud.git
@@ -33,50 +53,60 @@ cd cyntax.cloud
 npm ci
 ```
 
-Configure your local environment using the credentials and configuration supplied by the project maintainer.
-
-Create a `.env.local` file in the project root. Environment credentials are not included in this repository.
-
-Start the development server:
+Create a `.env.local` file using configuration supplied
+by the project maintainer.
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
 
 ## Development
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run code linting |
-| `npm run test:unit` | Run unit tests |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
+| `npm run lint` | Code linting |
+| `npm run test:unit` | Unit tests |
 
-To update an existing local checkout:
+## Deployment
 
-```bash
-git pull
-npm ci
-```
+Cyntax Cloud uses Docker and GitHub Actions for
+containerized builds and deployment.
 
-## Application Access
+Changes are promoted through the following branches:
 
-Cyntax Cloud is designed as a self-service portal. Authenticated users can access their own tickets and account information.
+- `test` — Development validation
+- `qa` — Quality assurance
+- `main` — Production
 
-Administrative and support management workflows are handled separately through **admin.cyntax.cloud**, with access restricted to authorized personnel.
+Public application configuration is supplied at build time.
+Sensitive credentials are supplied at runtime.
 
 ## Security
 
-Security and client privacy are important considerations throughout development. Sensitive configuration, credentials, and environment files should never be committed to the repository.
+Security and client privacy are core considerations
+throughout development and deployment.
 
-Please report security concerns privately to the Cyntax team rather than through public issues.
+- Cloudflare TLS and Turnstile protection
+- Non-root container execution
+- Reproducible dependency installation
+- Restricted CI/CD permissions
+- Runtime-only server credentials
+
+Never commit credentials, private keys, service account
+files or sensitive environment configuration.
+
+Report security concerns privately to the Cyntax team
+rather than through public repository issues.
 
 ## About Cyntax Inc.
 
-Cyntax Inc. provides software development, infrastructure, and technology services.
+Cyntax Inc. provides software development, infrastructure
+and technology services.
 
 Visit [cyntax.cloud](https://cyntax.cloud) to learn more.
 
