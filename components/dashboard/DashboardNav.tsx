@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import LogoutButton from "./LogoutButton";
+import CyntaxLogo from "../CyntaxLogo";
 
 const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -139,13 +140,10 @@ export default function DashboardNav({ readOnly }: { readOnly: boolean }) {
   }, []);
 
   const brand = (
-    <div className="flex min-w-0 items-center gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-portal-accent-soft text-sm font-bold text-portal-accent">CC</div>
-      <div className="min-w-0">
-        <p className="text-sm font-semibold tracking-tight text-portal-foreground">Cyntax Cloud</p>
-        <p className="text-xs text-portal-subtle">Client portal</p>
-      </div>
-    </div>
+    <Link href="/dashboard" aria-label="Cyntax Cloud client portal overview" className="flex min-w-0 flex-col items-start gap-1.5" onClick={() => setOpen(false)}>
+      <CyntaxLogo surface="theme" className="w-[152px] sm:w-[164px]" />
+      <span className="text-xs font-medium tracking-wide text-portal-subtle"></span>
+    </Link>
   );
 
   return (

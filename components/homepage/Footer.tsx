@@ -1,14 +1,14 @@
-import Image from "next/image";
+import CyntaxLogo from "../CyntaxLogo";
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import SubscribeForm from "./SubscribeForm";
 
 const links = [
-  { label: "Solutions", href: "#services" },
-  { label: "AIOps & monitoring", href: "#aiops" },
-  { label: "Our approach", href: "#approach" },
-  { label: "Technology", href: "#tooling" },
-  { label: "Hosting plans", href: "#pricing" },
+  { label: "Solutions", href: "/#services" },
+  { label: "AIOps & monitoring", href: "/#aiops" },
+  { label: "Our approach", href: "/#approach" },
+  { label: "Technology", href: "/#tooling" },
+  { label: "Hosting plans", href: "/#pricing" },
 ];
 
 export default function Footer() {
@@ -16,17 +16,14 @@ export default function Footer() {
     <footer className="border-t border-white/[0.08] bg-[#080b13] px-5 pt-16 sm:px-8 lg:px-10 lg:pt-20">
       <div className="mx-auto grid max-w-[1240px] gap-12 pb-14 md:grid-cols-2 lg:grid-cols-[1.1fr_0.7fr_1fr] lg:gap-20 lg:pb-20">
         <div>
-          <Image
-            src="/logo/logo_transparent_dark_mode.png"
-            width={240}
-            height={68}
-            alt="Cyntax Cloud"
-            className="h-[46px] w-auto object-contain"
-          />
+          <Link href="/" aria-label="Cyntax Cloud home" className="inline-flex max-w-full items-center gap-3">
+            <CyntaxLogo className="w-[176px]" />
+            <span aria-hidden="true" className="border-l border-white/20 pl-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300"></span>
+          </Link>
           <p className="mt-6 max-w-[330px] text-[13px] leading-7 text-slate-400">
             Cloud architecture, infrastructure, orchestration, observability and DevOps, engineered for real-world operations.
           </p>
-          <a href="mailto:hosting@cyntax.cloud" className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-violet-300 transition-colors hover:text-violet-200">
+          <a href="mailto:hosting@cyntax.cloud" className="mt-6 inline-flex items-center gap-2 cloud-contact-link text-[13px] font-medium transition-colors">
             <Mail className="h-4 w-4" aria-hidden="true" /> hosting@cyntax.cloud
           </a>
           <div className="mt-6 flex gap-2.5">
@@ -43,9 +40,10 @@ export default function Footer() {
           <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">Explore</h3>
           <nav aria-label="Footer navigation" className="mt-6 flex flex-col items-start gap-3.5">
             {links.map(({ label, href }) => (
-              <a key={href} href={href} className="text-[13px] text-slate-400 transition hover:text-white">{label}</a>
+              <Link key={href} href={href} className="text-[13px] text-slate-400 transition hover:text-white">{label}</Link>
             ))}
-            <Link href="/login" className="inline-flex items-center gap-1.5 text-[13px] text-slate-400 transition hover:text-white">
+            <Link href="/#contact" className="text-[13px] text-slate-400 transition hover:text-white">Contact us</Link>
+            <Link href="/?login=1" scroll={false} aria-haspopup="dialog" className="inline-flex items-center gap-1.5 text-[13px] text-slate-400 transition hover:text-white">
               Client portal <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </nav>
@@ -65,7 +63,7 @@ export default function Footer() {
               showIcon
               formClassName="flex flex-col gap-2 sm:flex-row"
               inputClassName="h-11 min-w-0 w-full flex-1 rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 text-[13px] text-white placeholder:text-slate-500 outline-none transition focus:border-violet-400/60"
-              buttonClassName="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 text-[13px] font-semibold text-white transition hover:bg-violet-400 disabled:opacity-60"
+              buttonClassName="cloud-button-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-semibold transition-colors"
             />
           </div>
         </div>

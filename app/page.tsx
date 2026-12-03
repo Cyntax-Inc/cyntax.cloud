@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import LoginModal from "../components/auth/LoginModal";
 import Navbar from "../components/homepage/Navbar";
 import Hero from "../components/homepage/Hero";
 import Services from "../components/homepage/Services";
@@ -20,7 +22,7 @@ export default function Page() {
     <main className="cloud-home min-h-screen overflow-x-clip bg-[#070a11] text-[#f4f5fa] antialiased selection:bg-violet-500/30">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-lg focus:bg-violet-500 focus:px-4 focus:py-3 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-lg focus:bg-[var(--cloud-primary)] focus:px-4 focus:py-3 focus:text-white"
       >
         Skip to content
       </a>
@@ -35,6 +37,9 @@ export default function Page() {
         <Contact />
       </div>
       <Footer />
+      <Suspense fallback={null}>
+        <LoginModal />
+      </Suspense>
     </main>
   );
 }
