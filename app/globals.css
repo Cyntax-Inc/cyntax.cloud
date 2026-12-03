@@ -8,6 +8,12 @@
   --brand: 24 24 27;
   --brand-fg: 255 255 255;
 
+  /* Cyntax Cloud brand controls (public pages and login). */
+  --cloud-primary: #6d28d9;
+  --cloud-primary-hover: #7c3aed;
+  --cloud-accent: #a78bfa;
+  --cloud-link: #9d6cff;
+
   /* New semantic portal colors for gradual migration. */
   --portal-canvas: #f7f8fc;
   --portal-surface: #ffffff;
@@ -197,9 +203,40 @@ body {
   color: var(--portal-subtle);
 }
 
-/* Public Cyntax Cloud homepage only. Authenticated portal theme styles are untouched. */
+/* Shared public Cyntax Cloud pages (homepage and login). Authenticated portal theme styles are untouched. */
 .cloud-home {
   color-scheme: dark;
+}
+
+.cloud-home .cloud-button-primary {
+  border: 1px solid var(--cloud-accent);
+  background-color: var(--cloud-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(109, 40, 217, 0.26);
+}
+.cloud-home .cloud-button-primary:not(:disabled):hover {
+  border-color: #bd9bff;
+  background-color: var(--cloud-primary-hover);
+}
+.cloud-home .cloud-button-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+.cloud-home .cloud-button-secondary {
+  border: 1px solid #657087;
+  background-color: #151a29;
+  color: #f4f5fa;
+}
+.cloud-home .cloud-button-secondary:hover {
+  border-color: var(--cloud-accent);
+  background-color: #202438;
+}
+.cloud-home .cloud-contact-link {
+  color: var(--cloud-link);
+}
+.cloud-home .cloud-contact-link:hover {
+  color: #bd9bff;
 }
 
 .cloud-home section[id] {
@@ -207,6 +244,24 @@ body {
 }
 
 .cloud-home :is(a, button, input):focus-visible {
-  outline: 2px solid #b49aff;
+  outline: 2px solid var(--cloud-accent);
   outline-offset: 3px;
 }
+
+/* Shared corporate logo. Public and login surfaces stay dark regardless of
+ * the user's portal theme; only the theme variant responds to next-themes. */
+.cyntax-logo {
+  display: inline-block;
+  max-width: 100%;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 0;
+}
+.cyntax-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cyntax-logo--theme .cyntax-logo-on-dark { display: none; }
+.dark .cyntax-logo--theme .cyntax-logo-on-light { display: none; }
+.dark .cyntax-logo--theme .cyntax-logo-on-dark { display: block; }

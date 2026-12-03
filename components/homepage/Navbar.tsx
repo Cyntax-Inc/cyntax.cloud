@@ -1,64 +1,64 @@
 "use client";
 
-import Image from "next/image";
+import CyntaxLogo from "../CyntaxLogo";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, LogIn, Menu, X } from "lucide-react";
 
 const navigation = [
-  { label: "Solutions", href: "#services" },
-  { label: "AIOps & monitoring", href: "#aiops" },
-  { label: "Our approach", href: "#approach" },
-  { label: "Technology", href: "#tooling" },
-  { label: "Hosting plans", href: "#pricing" },
+  { label: "Solutions", href: "/#services" },
+  { label: "AIOps & monitoring", href: "/#aiops" },
+  { label: "Our approach", href: "/#approach" },
+  { label: "Technology", href: "/#tooling" },
+  { label: "Hosting plans", href: "/#pricing" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#090c14]/95 backdrop-blur-xl supports-[backdrop-filter]:bg-[#090c14]/85">
       <div className="mx-auto flex h-[78px] max-w-[1320px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
-        <Link href="/" className="relative z-10 shrink-0" aria-label="Cyntax Cloud home" onClick={() => setMenuOpen(false)}>
-          <Image
-            src="/logo/logo_transparent_dark_mode.png"
-            width={240}
-            height={68}
-            alt="Cyntax Cloud"
-            className="h-10 w-auto object-contain sm:h-[44px]"
-            priority
-          />
+        <Link href="/" className="relative z-10 flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Cyntax Cloud home" onClick={() => setMenuOpen(false)}>
+          <CyntaxLogo className="w-[144px] sm:w-[176px]" priority />
+          <span aria-hidden="true" className="border-l border-white/20 pl-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-300 sm:pl-3 sm:text-[11px]">
+            
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 xl:gap-8 xl:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-[13px] font-medium text-slate-300 transition-colors hover:text-white"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
-            href="/login"
-            className="rounded-lg px-3 py-2.5 text-[13px] font-medium text-slate-300 transition-colors hover:text-white"
+            href="/#contact"
+            className="cloud-button-secondary inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors"
           >
-            Client login
+            Contact us <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-lg border border-violet-400/40 bg-violet-500 px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_0_25px_rgba(114,70,240,0.16)] transition hover:border-violet-300 hover:bg-violet-400"
+          <Link
+            href="/?login=1"
+            scroll={false}
+            aria-haspopup="dialog"
+            className="cloud-button-primary inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-[13px] font-semibold transition-colors"
           >
-            Let&apos;s talk <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+            Client login <LogIn className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <button
           type="button"
+          ref={menuToggleRef}
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
@@ -77,30 +77,35 @@ export default function Navbar() {
         >
           <div className="mx-auto flex max-w-[1320px] flex-col">
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="border-b border-white/[0.07] py-3.5 text-sm font-medium text-slate-200 hover:text-white"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
-                href="/login"
+                href="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white"
+                className="cloud-button-secondary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-colors"
               >
-                Client login
+                Contact us <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex items-center gap-2 rounded-lg bg-violet-500 px-5 py-3 text-sm font-semibold text-white"
+              <Link
+                href="/?login=1"
+                scroll={false}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setMenuOpen(false);
+                  menuToggleRef.current?.focus({ preventScroll: true });
+                }}
+                className="cloud-button-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
               >
-                Let&apos;s talk <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+                Client login <LogIn className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </nav>

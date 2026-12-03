@@ -16,7 +16,7 @@ const plans: readonly HostingPlan[] = [
   {
     name: "Static Website",
     category: "STATIC HOSTING",
-    price: "$4.99",
+    price: "$9.99",
     description: "Simple, reliable hosting for a website that does not need a server.",
     features: [
       "1 static website (HTML, CSS or JavaScript)",
@@ -30,7 +30,7 @@ const plans: readonly HostingPlan[] = [
   {
     name: "Starter App",
     category: "LIGHTWEIGHT APPLICATION",
-    price: "$7.99",
+    price: "$24.99",
     description: "For a small Next.js website with a working contact form.",
     features: [
       "1 lightweight Next.js application",
@@ -44,7 +44,7 @@ const plans: readonly HostingPlan[] = [
   {
     name: "Growth App",
     category: "DYNAMIC APPLICATION",
-    price: "$24.99",
+    price: "$49.99",
     description: "More capacity for interactive websites, API routes and integrations.",
     features: [
       "1 Next.js or Node.js application",
@@ -58,7 +58,7 @@ const plans: readonly HostingPlan[] = [
   {
     name: "Business App",
     category: "PRODUCTION APPLICATION",
-    price: "$59.99",
+    price: "$99.99",
     description: "More resources and operational visibility for a business application.",
     features: [
       "1 production web application",
@@ -72,7 +72,7 @@ const plans: readonly HostingPlan[] = [
   {
     name: "Managed Scale",
     category: "MANAGED APPLICATION HOSTING",
-    price: "$149.99",
+    price: "$249.99",
     description: "Hosting plus scheduled operational support for growing workloads.",
     features: [
       "Production and staging environments",

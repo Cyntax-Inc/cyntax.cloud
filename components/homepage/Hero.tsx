@@ -1,3 +1,4 @@
+import CyntaxLogo from "../CyntaxLogo";
 import {
   Activity,
   ArrowRight,
@@ -93,7 +94,7 @@ function ArchitectureVisual() {
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
           Built around your requirements
         </span>
-        <span className="font-mono text-[10px] text-slate-500">CYNTAX / CLOUD</span>
+        <CyntaxLogo className="w-[92px] sm:w-[108px]" />
       </figcaption>
     </figure>
   );
@@ -129,13 +130,13 @@ export default function Hero() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(112,75,235,0.18)] transition hover:bg-violet-400"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#9298a5] bg-white/[0.06] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#c0c4ce] hover:bg-white/10"
             >
               Discuss your infrastructure <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#services"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[0.035] px-6 py-3 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/[0.07]"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#747b89] bg-white/[0.035] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#c0c4ce] hover:bg-white/10"
             >
               Explore capabilities <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
